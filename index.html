@@ -121,6 +121,15 @@ body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);
 .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
 .nav-hamburger span{display:block;width:24px;height:2px;background:var(--navy);transition:0.3s;}
 
+.mobile-menu-backdrop{
+  position:fixed;inset:0;
+  background:rgba(13,31,60,0.42);
+  opacity:0;visibility:hidden;
+  transition:opacity 0.3s ease,visibility 0.3s ease;
+  z-index:190;
+}
+.mobile-menu-backdrop.show{opacity:1;visibility:visible;}
+
 /* ─────────────────────────────────────────
    HERO CAROUSEL  (inspired by TAG layout)
 ───────────────────────────────────────── */
@@ -578,8 +587,29 @@ footer{background:var(--navy);color:rgba(255,255,255,0.7);}
 }
 @media(max-width:768px){
   .topbar{display:none;}
-  .nav-links{display:none;}
-  .nav-hamburger{display:flex;}
+  .carousel-arrow{display:none;}
+  .nav-links{
+    position:fixed;top:0;right:0;bottom:0;
+    width:min(84vw,320px);
+    background:var(--white);
+    display:flex;flex-direction:column;align-items:flex-start;gap:0.2rem;
+    padding:6rem 1.4rem 1.4rem;
+    box-shadow:-18px 0 42px rgba(13,31,60,0.2);
+    transform:translateX(100%);
+    transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    z-index:250;
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{
+    width:100%;padding:0.85rem 0.4rem;
+    border-bottom:1px solid rgba(27,47,107,0.08);
+  }
+  .nav-links a::after{left:0.4rem;right:0.4rem;}
+  .nav-cta-btn{margin-top:0.6rem;width:100%;text-align:center;}
+  .nav-hamburger{display:flex;position:relative;z-index:260;}
+  .nav-hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-hamburger.active span:nth-child(2){opacity:0;}
+  .nav-hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   .nav-inner{padding:0 1.5rem;}
   .section-wrap{padding:4rem 1.5rem;}
   .services-grid{grid-template-columns:1fr;}
@@ -622,6 +652,8 @@ footer{background:var(--navy);color:rgba(255,255,255,0.7);}
     </div>
   </div>
 </nav>
+
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="toggleMenu(false)"></div>
 
 <!-- HERO CAROUSEL -->
 <section id="hero">
@@ -1073,14 +1105,27 @@ window.addEventListener('scroll', () => {
 });
 
 /* ── HAMBURGER (mobile) ── */
-function toggleMenu() {
+function toggleMenu(forceOpen) {
   const nl = document.querySelector('.nav-links');
-  if (nl.style.display === 'flex') {
-    nl.style.display = 'none';
-  } else {
-    nl.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;padding:1.5rem 2rem;box-shadow:0 8px 30px rgba(0,0,0,0.1);z-index:300;';
-  }
+  const backdrop = document.getElementById('mobileMenuBackdrop');
+  const burger = document.querySelector('.nav-hamburger');
+  const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !nl.classList.contains('open');
+
+  nl.classList.toggle('open', shouldOpen);
+  backdrop.classList.toggle('show', shouldOpen);
+  burger.classList.toggle('active', shouldOpen);
+  document.body.style.overflow = shouldOpen ? 'hidden' : '';
 }
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 768) toggleMenu(false);
+  });
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) toggleMenu(false);
+});
 
 /* ── SCROLL REVEAL ── */
 const ro = new IntersectionObserver(entries => {
