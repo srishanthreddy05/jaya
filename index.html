@@ -29,8 +29,9 @@
   --r:0px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{overflow-x:hidden;max-width:100vw;width:100%;}
 html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);position:relative;}
 
 /* ─────────────────────────────────────────
    TOP BAR
@@ -135,13 +136,14 @@ body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);
 ───────────────────────────────────────── */
 #hero{position:relative;width:100%;overflow:hidden;}
 
-.carousel{position:relative;width:100%;height:88vh;min-height:560px;}
+.carousel{position:relative;width:100%;height:88vh;min-height:560px;overflow:hidden;}
 .carousel-track{
   display:flex;height:100%;
   transition:transform 0.75s cubic-bezier(0.77,0,0.175,1);
+  will-change:transform;
 }
 .slide{
-  min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden;
+  flex:0 0 100%;width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden;
 }
 .slide-bg{
   position:absolute;inset:0;background-size:cover;background-position:center;
@@ -612,6 +614,7 @@ footer{background:var(--navy);color:rgba(255,255,255,0.7);}
   .nav-hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
   .nav-inner{padding:0 1.5rem;}
   .section-wrap{padding:4rem 1.5rem;}
+  .about-strip-inner{padding:4rem 1.5rem;}
   .services-grid{grid-template-columns:1fr;}
   .why-grid{grid-template-columns:1fr;}
   .team-grid{grid-template-columns:1fr;}
@@ -619,8 +622,10 @@ footer{background:var(--navy);color:rgba(255,255,255,0.7);}
   .cf-row{grid-template-columns:1fr;}
   .footer-main{grid-template-columns:1fr;padding:3rem 1.5rem 2rem;}
   .footer-bottom{flex-direction:column;gap:1rem;padding:1.5rem;text-align:center;}
-  .slide-content{padding:0 2rem;}
-  .carousel{height:70vh;}
+  .slide-content{padding:0 1.5rem;}
+  .slide-title{font-size:1.85rem;margin-bottom:0.8rem;line-height:1.2;}
+  .slide-sub{font-size:0.9rem;margin-bottom:1.5rem;line-height:1.5;}
+  .carousel{height:65vh;min-height:480px;}
 }
 </style>
 </head>
@@ -1087,6 +1092,69 @@ function resetAuto() {
   autoTimer = setInterval(() => goToSlide(current + 1), 5500);
 }
 resetAuto();
+
+/* ── TOUCH SWIPE SUPPORT ── */
+let startX = 0;
+let startY = 0;
+let currentX = 0;
+let isDragging = false;
+let isVerticalScroll = false;
+
+track.addEventListener('touchstart', (e) => {
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+  currentX = startX;
+  isDragging = true;
+  isVerticalScroll = false;
+  clearInterval(autoTimer); // Pause auto-slide
+  track.style.transition = 'none'; // Remove transition for smooth drag
+}, {passive: true});
+
+track.addEventListener('touchmove', (e) => {
+  if (!isDragging) return;
+  
+  currentX = e.touches[0].clientX;
+  const currentY = e.touches[0].clientY;
+  const MathDiffX = Math.abs(currentX - startX);
+  const MathDiffY = Math.abs(currentY - startY);
+
+  if (MathDiffY > MathDiffX && MathDiffY > 5) {
+    isVerticalScroll = true;
+  }
+  
+  if (isVerticalScroll) return;
+
+  if (e.cancelable) e.preventDefault();
+
+  const diffX = currentX - startX;
+  const transformPercent = -(current * 100) + (diffX / window.innerWidth) * 100;
+  track.style.transform = `translateX(${transformPercent}%)`;
+}, {passive: false});
+
+track.addEventListener('touchend', (e) => {
+  if (!isDragging || isVerticalScroll) {
+    isDragging = false;
+    track.style.transition = '';
+    resetAuto();
+    return;
+  }
+  isDragging = false;
+  const diffX = currentX - startX;
+  
+  // Restore transition
+  track.style.transition = '';
+  
+  if (diffX > 50) {
+    goToSlide(current - 1); // Swiped right
+  } else if (diffX < -50) {
+    goToSlide(current + 1); // Swiped left
+  } else {
+    // Snap back to current slide
+    goToSlide(current); 
+  }
+  
+  resetAuto(); // Resume auto-slide
+});
 
 /* ── NAVBAR ── */
 const nav = document.getElementById('navbar');
