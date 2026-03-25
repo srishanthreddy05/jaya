@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>J P REDDY T & CO | Chartered Accountants – Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root{
+  --navy:#1b2f6b;
+  --navy2:#23408b;
+  --navy3:#2f52a8;
+  --gold:#ff9933;
+  --gold2:#ffad4d;
+  --gold3:#ffc266;
+  --green:#138808;
+  --green2:#1da50f;
+  --cream:#f8fbf8;
+  --cream2:#eaf3ea;
+  --text:#1f2937;
+  --muted:#5f6b7a;
+  --white:#ffffff;
+  --border:rgba(19,136,8,0.22);
+  --shadow:0 4px 40px rgba(27,47,107,0.12);
+  --shadow-lg:0 20px 80px rgba(27,47,107,0.18);
+  --r:0px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+
+/* ─────────────────────────────────────────
+   TOP BAR
+───────────────────────────────────────── */
+.topbar{
+  background:var(--navy);color:rgba(255,255,255,0.75);
+  font-size:0.72rem;letter-spacing:0.04em;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.55rem 4rem;
+}
+.topbar a{color:var(--gold2);text-decoration:none;}
+.topbar-left{display:flex;gap:2rem;align-items:center;}
+.topbar-right{display:flex;gap:1.5rem;align-items:center;}
+.topbar-item{display:flex;align-items:center;gap:0.45rem;}
+
+/* ─────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────── */
+#navbar{
+  position:sticky;top:0;z-index:200;
+  background:var(--white);
+  box-shadow:0 2px 20px rgba(13,31,60,0.08);
+  transition:box-shadow 0.3s;
+}
+#navbar.scrolled{box-shadow:0 4px 30px rgba(13,31,60,0.15);}
+
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4rem;height:80px;
+  max-width:1400px;margin:0 auto;
+}
+
+/* Logo */
+.nav-logo{display:flex;align-items:center;gap:1rem;text-decoration:none;}
+.logo-badge{
+  width:54px;height:54px;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;gap:1px;
+}
+.logo-badge::after{
+  content:'';position:absolute;inset:4px;
+  border:1px solid rgba(184,151,62,0.4);pointer-events:none;
+}
+.logo-ca{
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  color:var(--gold2);line-height:1;letter-spacing:0.05em;
+}
+.logo-india{
+  font-size:0.45rem;font-weight:600;letter-spacing:0.3em;
+  text-transform:uppercase;color:rgba(255,255,255,0.5);
+}
+.logo-info{display:flex;flex-direction:column;}
+.logo-name{
+  font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;
+  color:var(--navy);letter-spacing:0.04em;line-height:1.1;
+}
+.logo-tag{
+  font-size:0.58rem;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--green);margin-top:2px;
+}
+
+/* Nav links */
+.nav-links{display:flex;align-items:center;gap:0.2rem;}
+.nav-links a{
+  text-decoration:none;font-size:0.8rem;font-weight:500;
+  color:var(--text);padding:0.5rem 0.9rem;
+  position:relative;transition:color 0.25s;letter-spacing:0.01em;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0.9rem;right:0.9rem;
+  height:2px;background:var(--gold);transform:scaleX(0);
+  transition:transform 0.25s;transform-origin:center;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-links a.active{font-weight:600;color:var(--green);}
+
+.nav-cta-btn{
+  background:var(--navy);color:var(--white)!important;
+  padding:0.6rem 1.5rem!important;font-size:0.75rem!important;
+  font-weight:600!important;letter-spacing:0.08em;
+  transition:background 0.25s!important;
+}
+.nav-cta-btn::after{display:none!important;}
+.nav-cta-btn:hover{background:var(--gold)!important;color:var(--navy)!important;}
+
+/* hamburger */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--navy);transition:0.3s;}
+
+/* ─────────────────────────────────────────
+   HERO CAROUSEL  (inspired by TAG layout)
+───────────────────────────────────────── */
+#hero{position:relative;width:100%;overflow:hidden;}
+
+.carousel{position:relative;width:100%;height:88vh;min-height:560px;}
+.carousel-track{
+  display:flex;height:100%;
+  transition:transform 0.75s cubic-bezier(0.77,0,0.175,1);
+}
+.slide{
+  min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden;
+}
+.slide-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.06);transition:transform 7s ease;
+}
+.slide.active .slide-bg{transform:scale(1);}
+.slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(13,31,60,0.78) 0%,rgba(13,31,60,0.45) 50%,transparent 85%);
+}
+.slide-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 7rem;max-width:780px;
+}
+.slide-eyebrow{
+  font-size:0.7rem;font-weight:600;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:0.8rem;
+  opacity:0;transform:translateY(16px);transition:all 0.6s 0.2s;
+}
+.slide-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold2);}
+.slide.active .slide-eyebrow{opacity:1;transform:translateY(0);}
+
+.slide-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,4.2rem);font-weight:700;line-height:1.1;
+  color:var(--white);margin-bottom:1rem;
+  opacity:0;transform:translateY(20px);transition:all 0.6s 0.35s;
+}
+.slide-title em{font-style:italic;color:var(--gold2);}
+.slide.active .slide-title{opacity:1;transform:translateY(0);}
+
+.slide-sub{
+  font-size:1rem;font-weight:300;color:rgba(255,255,255,0.82);
+  line-height:1.7;margin-bottom:2.2rem;max-width:480px;
+  opacity:0;transform:translateY(16px);transition:all 0.6s 0.5s;
+}
+.slide.active .slide-sub{opacity:1;transform:translateY(0);}
+
+.slide-btns{
+  display:flex;gap:1rem;
+  opacity:0;transform:translateY(16px);transition:all 0.6s 0.65s;
+}
+.slide.active .slide-btns{opacity:1;transform:translateY(0);}
+
+.btn-hero-primary{
+  background:var(--gold);color:var(--navy);border:none;
+  padding:0.85rem 2.2rem;font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block;
+}
+.btn-hero-primary:hover{background:var(--gold3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,151,62,0.4);}
+
+.btn-hero-outline{
+  background:transparent;color:var(--white);
+  border:1.5px solid rgba(255,255,255,0.5);
+  padding:0.85rem 2.2rem;font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block;
+}
+.btn-hero-outline:hover{border-color:var(--gold2);color:var(--gold2);}
+
+/* Carousel controls */
+.carousel-arrow{
+  position:absolute;top:50%;z-index:10;transform:translateY(-50%);
+  width:52px;height:52px;background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(8px);
+  color:var(--white);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;
+}
+.carousel-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.carousel-prev{left:2rem;}
+.carousel-next{right:2rem;}
+
+.carousel-dots{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:0.6rem;z-index:10;
+}
+.dot{
+  width:28px;height:3px;background:rgba(255,255,255,0.35);
+  cursor:pointer;transition:all 0.3s;
+}
+.dot.active{background:var(--gold);width:48px;}
+
+/* Slide backgrounds — using CSS gradients as stand-ins for photos */
+.slide:nth-child(1) .slide-bg{background:linear-gradient(135deg,#0d1f3c 0%,#1a3255 40%,#2a4a6e 100%),url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8973e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.slide:nth-child(2) .slide-bg{background:linear-gradient(135deg,#1a2a1a 0%,#1a3a2a 40%,#234d36 100%),url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23b8973e' fill-opacity='0.06' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");}
+.slide:nth-child(3) .slide-bg{background:linear-gradient(135deg,#2a1a0d 0%,#3d2a10 40%,#4a3318 100%),url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8973e' fill-opacity='0.06'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+
+/* ─────────────────────────────────────────
+   STATS STRIP
+───────────────────────────────────────── */
+.stats-strip{
+  background:var(--navy);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:3px solid var(--green);
+}
+.stat-item{
+  text-align:center;padding:2rem 1.5rem;
+  border-right:1px solid rgba(255,255,255,0.08);
+  transition:background 0.3s;
+}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover{background:rgba(19,136,8,0.12);}
+.stat-num{
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;
+  color:var(--gold2);line-height:1;display:block;margin-bottom:0.4rem;
+}
+.stat-label{font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.55);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* ─────────────────────────────────────────
+   SECTION COMMONS
+───────────────────────────────────────── */
+.section-wrap{max-width:1200px;margin:0 auto;padding:5rem 4rem;}
+.section-header{text-align:center;margin-bottom:4rem;}
+.section-chip{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.9rem;
+}
+.section-chip::before,.section-chip::after{content:'';width:20px;height:1px;background:var(--gold);}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.9rem,4vw,3rem);font-weight:700;
+  color:var(--navy);line-height:1.2;
+}
+.section-title span{color:var(--gold);font-style:italic;}
+.section-sub{
+  font-size:0.9rem;color:var(--muted);line-height:1.8;
+  max-width:560px;margin:1rem auto 0;
+}
+
+/* ─────────────────────────────────────────
+   ABOUT STRIP  (like TAG's intro band)
+───────────────────────────────────────── */
+#about-strip{background:var(--cream);border-top:1px solid var(--cream2);}
+.about-strip-inner{
+  max-width:1200px;margin:0 auto;padding:5rem 4rem;
+  display:grid;grid-template-columns:1fr 1px 1fr;gap:3rem;align-items:center;
+}
+.about-divider{background:var(--border);height:100%;}
+.about-text .section-chip{justify-content:flex-start;}
+.about-text .section-chip::before{display:none;}
+.about-text .section-title{text-align:left;}
+.about-lead{
+  font-size:0.95rem;color:var(--muted);line-height:1.9;margin:1.2rem 0 2rem;
+}
+.about-features{display:flex;flex-direction:column;gap:1rem;}
+.af-item{display:flex;align-items:flex-start;gap:0.9rem;}
+.af-check{
+  width:22px;height:22px;flex-shrink:0;
+  background:var(--green);display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;color:var(--gold2);margin-top:2px;
+}
+.af-text{font-size:0.82rem;color:var(--text);line-height:1.6;}
+.af-text strong{color:var(--navy);font-weight:600;}
+
+.about-visual-right{position:relative;}
+.about-card{
+  background:var(--white);border:1px solid var(--cream2);
+  box-shadow:var(--shadow);padding:2.5rem;position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold),var(--gold3));
+}
+.firm-monogram{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;font-weight:700;color:var(--cream2);
+  line-height:1;margin-bottom:1.5rem;letter-spacing:-0.02em;
+}
+.firm-monogram em{color:rgba(184,151,62,0.25);font-style:italic;}
+.firm-name-big{
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  color:var(--navy);margin-bottom:0.3rem;
+}
+.firm-tagline-card{font-size:0.72rem;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;font-weight:600;}
+.about-card-divider{height:1px;background:var(--cream2);margin:1.5rem 0;}
+.firm-details{display:flex;flex-direction:column;gap:0.7rem;}
+.firm-detail-row{display:flex;gap:0.8rem;align-items:flex-start;}
+.fd-icon{font-size:0.85rem;margin-top:1px;flex-shrink:0;}
+.fd-val{font-size:0.8rem;color:var(--muted);line-height:1.5;}
+.fd-val a{color:var(--navy);text-decoration:none;font-weight:500;}
+
+/* ─────────────────────────────────────────
+   SERVICES
+───────────────────────────────────────── */
+#services{background:var(--white);}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.service-card{
+  border:1px solid var(--cream2);background:var(--white);
+  padding:2.5rem 2rem;position:relative;overflow:hidden;
+  transition:all 0.35s;cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--navy);transform:scaleY(0);transform-origin:bottom;
+  transition:transform 0.4s cubic-bezier(0.77,0,0.175,1);z-index:0;
+}
+.service-card:hover{border-color:var(--navy);box-shadow:var(--shadow-lg);}
+.service-card:hover::before{transform:scaleY(1);}
+.service-card>*{position:relative;z-index:1;}
+
+.sc-number{
+  font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;
+  color:var(--cream2);line-height:1;margin-bottom:1.2rem;
+  transition:color 0.3s;
+}
+.service-card:hover .sc-number{color:rgba(184,151,62,0.2);}
+.sc-icon{
+  width:48px;height:48px;background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1.2rem;
+  transition:background 0.3s;
+}
+.service-card:hover .sc-icon{background:rgba(184,151,62,0.15);}
+.sc-title{
+  font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;
+  color:var(--navy);margin-bottom:0.7rem;transition:color 0.3s;
+}
+.service-card:hover .sc-title{color:var(--gold2);}
+.sc-desc{font-size:0.78rem;color:var(--muted);line-height:1.85;transition:color 0.3s;}
+.service-card:hover .sc-desc{color:rgba(255,255,255,0.65);}
+.sc-arrow{
+  display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.5rem;
+  font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold);transition:color 0.3s,gap 0.3s;
+}
+.service-card:hover .sc-arrow{color:var(--gold2);gap:0.7rem;}
+
+/* 5-card layout — last row centering */
+.services-grid .service-card:nth-child(4){margin-left:calc(50% - 50% + 0px);}
+
+/* ─────────────────────────────────────────
+   WHY CHOOSE (TAG-inspired 3-col strip)
+───────────────────────────────────────── */
+#why{background:var(--cream);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--cream2);}
+.why-card{
+  background:var(--cream);padding:3rem 2.5rem;text-align:center;
+  transition:background 0.3s;
+}
+.why-card:hover{background:var(--white);}
+.why-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.why-title{
+  font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;
+  color:var(--navy);margin-bottom:0.6rem;
+}
+.why-desc{font-size:0.78rem;color:var(--muted);line-height:1.85;}
+
+/* ─────────────────────────────────────────
+   TEAM PREVIEW
+───────────────────────────────────────── */
+#team{background:var(--white);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.team-card{text-align:center;}
+.team-photo{
+  width:100%;aspect-ratio:1/1;background:var(--cream);
+  position:relative;overflow:hidden;margin-bottom:1.2rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.team-initials{
+  font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;
+  color:rgba(13,31,60,0.15);
+}
+.team-photo-overlay{
+  position:absolute;inset:0;background:var(--navy);
+  opacity:0;transition:opacity 0.35s;
+  display:flex;align-items:center;justify-content:center;
+}
+.team-card:hover .team-photo-overlay{opacity:0.85;}
+.team-photo-tag{
+  font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold2);
+}
+.team-name{
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  color:var(--navy);margin-bottom:0.25rem;
+}
+.team-role{font-size:0.72rem;color:var(--gold);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;}
+.team-bio{font-size:0.75rem;color:var(--muted);line-height:1.7;margin-top:0.5rem;}
+
+/* ─────────────────────────────────────────
+   INSIGHTS / BLOG STRIP
+───────────────────────────────────────── */
+#insights{background:var(--navy);}
+#insights .section-title{color:var(--white);}
+#insights .section-chip{color:var(--gold2);}
+#insights .section-chip::before,#insights .section-chip::after{background:var(--gold2);}
+#insights .section-sub{color:rgba(255,255,255,0.55);}
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.insight-card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  padding:2rem;transition:all 0.3s;cursor:pointer;
+}
+.insight-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(184,151,62,0.3);}
+.insight-tag{
+  font-size:0.62rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:0.9rem;
+}
+.insight-title{
+  font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;
+  color:var(--white);line-height:1.4;margin-bottom:0.8rem;
+}
+.insight-date{font-size:0.7rem;color:rgba(255,255,255,0.35);}
+
+/* ─────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────── */
+#contact{background:var(--cream);}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;
+}
+.contact-left .section-chip{justify-content:flex-start;}
+.contact-left .section-chip::before{display:none;}
+.contact-left .section-title{text-align:left;margin-bottom:1rem;}
+.contact-tagline{font-size:0.88rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem;}
+
+.contact-info-cards{display:flex;flex-direction:column;gap:1rem;}
+.ci-card{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:var(--white);padding:1.2rem 1.4rem;
+  border:1px solid var(--cream2);border-left:3px solid var(--green);
+  transition:box-shadow 0.3s;
+}
+.ci-card:hover{box-shadow:var(--shadow);}
+.ci-icon{
+  width:36px;height:36px;background:var(--navy);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:0.85rem;
+}
+.ci-label{font-size:0.58rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem;}
+.ci-value{font-size:0.82rem;color:var(--text);font-weight:400;line-height:1.5;}
+.ci-value a{color:var(--navy);text-decoration:none;font-weight:500;}
+.ci-value a:hover{color:var(--gold);}
+
+/* FORM */
+.contact-form-box{
+  background:var(--white);padding:2.5rem;
+  border:1px solid var(--cream2);box-shadow:var(--shadow);
+}
+.form-box-title{
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  color:var(--navy);margin-bottom:0.4rem;
+}
+.form-box-sub{font-size:0.78rem;color:var(--muted);margin-bottom:2rem;}
+.cf{display:flex;flex-direction:column;gap:1rem;}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.cf-group{display:flex;flex-direction:column;gap:0.4rem;}
+.cf-group label{
+  font-size:0.62rem;font-weight:600;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--navy);
+}
+.cf-group input,.cf-group textarea,.cf-group select{
+  border:1.5px solid var(--cream2);background:var(--cream);
+  color:var(--text);padding:0.8rem 1rem;
+  font-family:'DM Sans',sans-serif;font-size:0.82rem;
+  outline:none;transition:border-color 0.25s,background 0.25s;
+  -webkit-appearance:none;appearance:none;resize:none;
+}
+.cf-group input:focus,.cf-group textarea:focus,.cf-group select:focus{
+  border-color:var(--gold);background:var(--white);
+}
+.cf-group textarea{height:110px;}
+.cf-group select option{background:var(--white);}
+
+.cf-submit{
+  background:var(--navy);color:var(--white);border:none;
+  padding:0.95rem 2.5rem;font-family:'DM Sans',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;align-self:flex-start;
+}
+.cf-submit:hover{background:var(--green);color:var(--white);transform:translateY(-2px);}
+
+/* ─────────────────────────────────────────
+   FOOTER  (like TAG — clean 4-col)
+───────────────────────────────────────── */
+footer{background:var(--navy);color:rgba(255,255,255,0.7);}
+.footer-main{
+  max-width:1200px;margin:0 auto;padding:4.5rem 4rem 3rem;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+}
+.footer-brand-col .footer-logo{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;}
+.footer-about{font-size:0.78rem;line-height:1.85;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;}
+.footer-socials{display:flex;gap:0.6rem;}
+.fs-btn{
+  width:34px;height:34px;border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;color:rgba(255,255,255,0.5);text-decoration:none;
+  transition:all 0.3s;
+}
+.fs-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+.footer-col-head{
+  font-size:0.65rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:1.3rem;
+}
+.footer-list{list-style:none;display:flex;flex-direction:column;gap:0.65rem;}
+.footer-list a{
+  font-size:0.78rem;color:rgba(255,255,255,0.5);text-decoration:none;
+  transition:color 0.25s;display:flex;align-items:center;gap:0.4rem;
+}
+.footer-list a:hover{color:var(--gold2);}
+.footer-list a::before{content:'›';color:var(--gold);font-size:0.9rem;}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.07);
+  max-width:1200px;margin:0 auto;padding:1.5rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.3);}
+.footer-legal{display:flex;gap:1.5rem;}
+.footer-legal a{font-size:0.68rem;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.25s;}
+.footer-legal a:hover{color:var(--green2);}
+
+/* ─────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}.reveal-d4{transition-delay:0.4s;}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media(max-width:1024px){
+  .topbar{padding:.5rem 2rem;}
+  .nav-inner{padding:0 2rem;}
+  .about-strip-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .about-divider{display:none;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .insights-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr 1fr;gap:2rem;}
+  .slide-content{padding:0 3.5rem;}
+  .stats-strip{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .topbar{display:none;}
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .nav-inner{padding:0 1.5rem;}
+  .section-wrap{padding:4rem 1.5rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr;}
+  .insights-grid{grid-template-columns:1fr;}
+  .cf-row{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr;padding:3rem 1.5rem 2rem;}
+  .footer-bottom{flex-direction:column;gap:1rem;padding:1.5rem;text-align:center;}
+  .slide-content{padding:0 2rem;}
+  .carousel{height:70vh;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-badge">
+        <div class="logo-ca">CA</div>
+        <div class="logo-india">INDIA</div>
+      </div>
+      <div class="logo-info">
+        <span class="logo-name">J P REDDY T &amp; CO</span>
+        <span class="logo-tag">Chartered Accountants</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#hero" class="active">Home</a>
+      <a href="#about-strip">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#insights">JP Insights</a>
+      <a href="#contact" class="nav-cta-btn">Contact Us</a>
+    </div>
+    <div class="nav-hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO CAROUSEL -->
+<section id="hero">
+  <div class="carousel" id="carousel">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <div class="slide-bg"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">Chartered Accountants — Hyderabad</div>
+          <h1 class="slide-title">Expert <em>Accounting</em><br>& Tax Services</h1>
+          <p class="slide-sub">Comprehensive financial solutions for businesses and individuals — built on trust, precision, and decades of expertise.</p>
+          <div class="slide-btns">
+            <a href="#services" class="btn-hero-primary">Our Services</a>
+            <a href="#contact" class="btn-hero-outline">Free Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">GST & Direct Tax Advisory</div>
+          <h1 class="slide-title">Navigate Tax<br><em>Complexity</em> with Ease</h1>
+          <p class="slide-sub">From GST compliance to income tax planning — we handle the complexity so you can focus on growing your business.</p>
+          <div class="slide-btns">
+            <a href="#services" class="btn-hero-primary">Tax Services</a>
+            <a href="#contact" class="btn-hero-outline">Talk to Us</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-eyebrow">Startup Advisory & Litigations</div>
+          <h1 class="slide-title">Your <em>Growth</em>,<br>Our Guidance</h1>
+          <p class="slide-sub">From incorporation to litigation support — our team is your trusted partner at every stage of your business journey.</p>
+          <div class="slide-btns">
+            <a href="#services" class="btn-hero-primary">Learn More</a>
+            <a href="#contact" class="btn-hero-outline">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Arrows -->
+    <button class="carousel-arrow carousel-prev" onclick="moveCarousel(-1)">&#8592;</button>
+    <button class="carousel-arrow carousel-next" onclick="moveCarousel(1)">&#8594;</button>
+
+    <!-- Dots -->
+    <div class="carousel-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">200+</span>
+      <span class="stat-label">Happy Clients</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Core Service Areas</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Client Satisfaction</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section id="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-text reveal">
+      <div class="section-chip">About Our Firm</div>
+      <h2 class="section-title">Trusted Advisors for<br><span>Financial Success</span></h2>
+      <p class="about-lead">J P Reddy T &amp; Co is a premier chartered accountancy firm based in Kondapur, Hyderabad. We deliver precise, strategic, and personalised financial solutions — empowering businesses and individuals to thrive with confidence.</p>
+      <div class="about-features">
+        <div class="af-item"><div class="af-check">✓</div><div class="af-text"><strong>Deep Domain Expertise</strong> across all areas of direct tax, GST, audit, and corporate advisory.</div></div>
+        <div class="af-item"><div class="af-check">✓</div><div class="af-text"><strong>Client-First Approach</strong> — we listen, understand, and deliver tailored solutions for every engagement.</div></div>
+        <div class="af-item"><div class="af-check">✓</div><div class="af-text"><strong>Proactive &amp; Responsive</strong> — accessible advisors who stay ahead of regulatory changes for you.</div></div>
+        <div class="af-item"><div class="af-check">✓</div><div class="af-text"><strong>Trusted Hyderabad Practice</strong> serving entrepreneurs, corporates, and HNIs across the region.</div></div>
+      </div>
+    </div>
+    <div class="about-divider"></div>
+    <div class="about-visual-right reveal reveal-d2">
+      <div class="about-card">
+        <div class="firm-monogram">JP<em>R</em></div>
+        <div class="firm-name-big">J P Reddy T &amp; Co</div>
+        <div class="firm-tagline-card">Chartered Accountants · Hyderabad</div>
+        <div class="about-card-divider"></div>
+        <div class="firm-details">
+          <div class="firm-detail-row"><span class="fd-icon">📞</span><span class="fd-val"><a href="tel:7382554428">+91 73825 54428</a></span></div>
+          <div class="firm-detail-row"><span class="fd-icon">✉️</span><span class="fd-val"><a href="mailto:info@jpreddytco.in">info@jpreddytco.in</a></span></div>
+          <div class="firm-detail-row"><span class="fd-icon">📍</span><span class="fd-val">G-2, BSR TVR Nilayam, SCB Nagar,<br>Kondapur, Hyderabad – 500084</span></div>
+          <div class="firm-detail-row"><span class="fd-icon">🕐</span><span class="fd-val">Monday – Saturday: 9:30 AM – 6:30 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-chip">What We Do</div>
+      <h2 class="section-title">Our <span>Consulting Services</span></h2>
+      <p class="section-sub">Comprehensive financial and advisory services tailored to help your business grow, stay compliant, and succeed.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-d1">
+        <div class="sc-number">01</div>
+        <div class="sc-icon">📊</div>
+        <div class="sc-title">Direct Tax</div>
+        <p class="sc-desc">Comprehensive income tax advisory, strategic tax planning, return filing, and representation for individuals, partnerships, and corporates. We ensure maximum compliance with minimum liability.</p>
+        <div class="sc-arrow">Learn More →</div>
+      </div>
+      <div class="service-card reveal reveal-d2">
+        <div class="sc-number">02</div>
+        <div class="sc-icon">🧾</div>
+        <div class="sc-title">Indirect Tax</div>
+        <p class="sc-desc">End-to-end GST compliance, registration, monthly and annual return filing, input tax credit optimisation, refunds, and advisory for businesses across all industries.</p>
+        <div class="sc-arrow">Learn More →</div>
+      </div>
+      <div class="service-card reveal reveal-d3">
+        <div class="sc-number">03</div>
+        <div class="sc-icon">🏛</div>
+        <div class="sc-title">Audit &amp; Assurance</div>
+        <p class="sc-desc">Statutory audits, tax audits, internal audits, and assurance services conducted with meticulous attention to detail, regulatory standards, and transparent financial reporting.</p>
+        <div class="sc-arrow">Learn More →</div>
+      </div>
+      <div class="service-card reveal reveal-d1">
+        <div class="sc-number">04</div>
+        <div class="sc-icon">⚖️</div>
+        <div class="sc-title">Litigations</div>
+        <p class="sc-desc">Expert drafting and representation before Income Tax authorities, GST tribunals, ITAT, and appellate forums. We protect your interests at every level of dispute resolution.</p>
+        <div class="sc-arrow">Learn More →</div>
+      </div>
+      <div class="service-card reveal reveal-d2">
+        <div class="sc-number">05</div>
+        <div class="sc-icon">🚀</div>
+        <div class="sc-title">Startup Advisory</div>
+        <p class="sc-desc">Strategic guidance on business incorporation, funding structures, ESOP planning, regulatory approvals, and compliance setup — empowering entrepreneurs from day one.</p>
+        <div class="sc-arrow">Learn More →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-chip">Why Choose Us</div>
+      <h2 class="section-title">The <span>JP Reddy</span> Difference</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-d1">
+        <span class="why-icon">🎯</span>
+        <div class="why-title">Precision &amp; Accuracy</div>
+        <p class="why-desc">Every filing, audit, and advisory is executed with meticulous attention to detail — zero errors, zero compromise on compliance.</p>
+      </div>
+      <div class="why-card reveal reveal-d2">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Client-First Always</div>
+        <p class="why-desc">Your goals are our priority. We take time to understand your business before recommending any solution.</p>
+      </div>
+      <div class="why-card reveal reveal-d3">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Fast &amp; Responsive</div>
+        <p class="why-desc">We turn around deliverables quickly and remain accessible when you need guidance the most — no waiting, no delays.</p>
+      </div>
+      <div class="why-card reveal reveal-d1">
+        <span class="why-icon">📚</span>
+        <div class="why-title">Up-to-Date Knowledge</div>
+        <p class="why-desc">Our team continuously tracks evolving tax laws and regulations so your business is always ahead of compliance changes.</p>
+      </div>
+      <div class="why-card reveal reveal-d2">
+        <span class="why-icon">🔒</span>
+        <div class="why-title">Confidential &amp; Secure</div>
+        <p class="why-desc">We maintain the highest standards of professional confidentiality. Your financial data and matters are always protected.</p>
+      </div>
+      <div class="why-card reveal reveal-d3">
+        <span class="why-icon">🌟</span>
+        <div class="why-title">Proven Track Record</div>
+        <p class="why-desc">200+ satisfied clients across Hyderabad trust us for their most critical financial and compliance requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-chip">Our People</div>
+      <h2 class="section-title">Meet Our <span>Expert Team</span></h2>
+      <p class="section-sub">Our qualified professionals bring together deep expertise, industry experience, and genuine commitment to your financial success.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-d1">
+        <div class="team-photo">
+          <div class="team-initials">JPR</div>
+          <div class="team-photo-overlay"><span class="team-photo-tag">Founder &amp; Partner</span></div>
+        </div>
+        <div class="team-name">J P Reddy</div>
+        <div class="team-role">Founder &amp; Managing Partner</div>
+        <p class="team-bio">A seasoned chartered accountant with expertise in direct taxation, auditing, and strategic advisory for businesses across Hyderabad.</p>
+      </div>
+      <div class="team-card reveal reveal-d2">
+        <div class="team-photo">
+          <div class="team-initials">CA</div>
+          <div class="team-photo-overlay"><span class="team-photo-tag">Tax Specialist</span></div>
+        </div>
+        <div class="team-name">Tax Advisory Team</div>
+        <div class="team-role">Direct &amp; Indirect Tax</div>
+        <p class="team-bio">Specialists in GST compliance, income tax planning, and litigation — delivering precise, timely, and effective tax solutions.</p>
+      </div>
+      <div class="team-card reveal reveal-d3">
+        <div class="team-photo">
+          <div class="team-initials">AS</div>
+          <div class="team-photo-overlay"><span class="team-photo-tag">Audit &amp; Assurance</span></div>
+        </div>
+        <div class="team-name">Audit &amp; Assurance Team</div>
+        <div class="team-role">Audit, Compliance &amp; Advisory</div>
+        <p class="team-bio">Dedicated audit professionals conducting thorough statutory and internal audits with independence and professional integrity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JP INSIGHTS -->
+<section id="insights">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-chip">JP Insights</div>
+      <h2 class="section-title">Latest Tax &amp; Finance <span>Updates</span></h2>
+      <p class="section-sub">Stay informed with the latest regulatory changes, tax tips, and financial guidance from our experts.</p>
+    </div>
+    <div class="insights-grid">
+      <div class="insight-card reveal reveal-d1">
+        <div class="insight-tag">Direct Tax</div>
+        <div class="insight-title">Key Changes in Income Tax for FY 2025–26 You Must Know</div>
+        <div class="insight-date">March 2026</div>
+      </div>
+      <div class="insight-card reveal reveal-d2">
+        <div class="insight-tag">GST</div>
+        <div class="insight-title">GST Annual Return Filing — Common Mistakes to Avoid</div>
+        <div class="insight-date">February 2026</div>
+      </div>
+      <div class="insight-card reveal reveal-d3">
+        <div class="insight-tag">Startup Advisory</div>
+        <div class="insight-title">Choosing the Right Business Structure for Your Startup in India</div>
+        <div class="insight-date">January 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <div class="section-chip">Get In Touch</div>
+        <h2 class="section-title">We'd Love to<br><span>Hear From You</span></h2>
+        <p class="contact-tagline">Whether you need tax advice, audit support, litigation help, or startup guidance — our team is ready to assist. Reach out and we'll respond within one business day.</p>
+        <div class="contact-info-cards">
+          <div class="ci-card">
+            <div class="ci-icon">📞</div>
+            <div><div class="ci-label">Phone</div><div class="ci-value"><a href="tel:7382554428">+91 73825 54428</a></div></div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">💬</div>
+            <div><div class="ci-label">WhatsApp</div><div class="ci-value"><a href="https://wa.me/917780599857" target="_blank" rel="noopener">+91 77805 99857</a></div></div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">✉️</div>
+            <div><div class="ci-label">Email</div><div class="ci-value"><a href="mailto:info@jpreddytco.in">info@jpreddytco.in</a></div></div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">📍</div>
+            <div><div class="ci-label">Address</div><div class="ci-value">G-2, BSR TVR Nilayam, SCB Nagar,<br>Kondapur, Hyderabad – 500084</div></div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">🕐</div>
+            <div><div class="ci-label">Office Hours</div><div class="ci-value">Mon – Sat: 9:30 AM – 6:30 PM</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <div class="contact-form-box">
+          <div class="form-box-title">Send Us a Message</div>
+          <div class="form-box-sub">Select a service or click send to open WhatsApp with your details pre-filled.</div>
+          <div class="cf">
+            <div class="cf-row">
+              <div class="cf-group"><label>Full Name *</label><input id="fullName" type="text" placeholder="Your full name"/></div>
+              <div class="cf-group"><label>Phone Number *</label><input id="phoneNumber" type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+            </div>
+            <div class="cf-group"><label>Email Address *</label><input id="emailAddress" type="email" placeholder="you@example.com"/></div>
+            <div class="cf-group">
+              <label>Service Required</label>
+              <select id="serviceRequired">
+                <option value="">— Select a Service —</option>
+                <option value="Direct Tax">Direct Tax</option>
+                <option value="Indirect Tax / GST">Indirect Tax / GST</option>
+                <option value="Audit &amp; Assurance">Audit &amp; Assurance</option>
+                <option value="Litigations">Litigations</option>
+                <option value="Startup Advisory">Startup Advisory</option>
+                <option value="Other / General Inquiry">Other / General Inquiry</option>
+              </select>
+            </div>
+            <div class="cf-group"><label>Your Message</label><textarea id="userMessage" placeholder="Describe your requirement briefly…"></textarea></div>
+            <button id="sendWhatsApp" class="cf-submit" type="button">Send Message &nbsp;→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand-col">
+      <div class="footer-logo">
+        <div class="logo-badge"><div class="logo-ca">CA</div><div class="logo-india">INDIA</div></div>
+        <div class="logo-info">
+          <span class="logo-name" style="color:#fff;font-size:1rem;">J P REDDY T &amp; CO</span>
+          <span class="logo-tag">Chartered Accountants</span>
+        </div>
+      </div>
+      <p class="footer-about">A trusted chartered accountancy firm in Kondapur, Hyderabad — committed to precision, integrity, and your financial success since establishment.</p>
+      <div class="footer-socials">
+        <a href="#" class="fs-btn">f</a>
+        <a href="#" class="fs-btn">in</a>
+        <a href="#" class="fs-btn">𝕏</a>
+        <a href="#" class="fs-btn">▶</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-head">Services</div>
+      <ul class="footer-list">
+        <li><a href="#services">Direct Tax</a></li>
+        <li><a href="#services">Indirect Tax</a></li>
+        <li><a href="#services">Audit &amp; Assurance</a></li>
+        <li><a href="#services">Litigations</a></li>
+        <li><a href="#services">Startup Advisory</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-head">Firm</div>
+      <ul class="footer-list">
+        <li><a href="#about-strip">About Us</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#insights">JP Insights</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-head">Legal</div>
+      <ul class="footer-list">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul>
+      <div style="margin-top:1.5rem;">
+        <div class="footer-col-head">Contact</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);line-height:1.9;">
+          <div>📞 +91 73825 54428</div>
+          <div>✉️ info@jpreddytco.in</div>
+          <div>📍 Kondapur, Hyderabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 J P Reddy T &amp; Co. All rights reserved. | Chartered Accountants, Hyderabad</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── CAROUSEL ── */
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const track = document.getElementById('carouselTrack');
+let autoTimer;
+
+function goToSlide(n) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  track.style.transform = `translateX(-${current * 100}%)`;
+}
+function moveCarousel(dir) {
+  goToSlide(current + dir);
+  resetAuto();
+}
+function resetAuto() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => goToSlide(current + 1), 5500);
+}
+resetAuto();
+
+/* ── NAVBAR ── */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+  // Active link
+  const sections = ['hero','about-strip','team','services','insights','contact'];
+  let active = 'hero';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) active = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + active);
+  });
+});
+
+/* ── HAMBURGER (mobile) ── */
+function toggleMenu() {
+  const nl = document.querySelector('.nav-links');
+  if (nl.style.display === 'flex') {
+    nl.style.display = 'none';
+  } else {
+    nl.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;padding:1.5rem 2rem;box-shadow:0 8px 30px rgba(0,0,0,0.1);z-index:300;';
+  }
+}
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── WHATSAPP CONTACT FLOW ── */
+const whatsappNumber = '917780599857';
+const fullNameInput = document.getElementById('fullName');
+const phoneInput = document.getElementById('phoneNumber');
+const emailInput = document.getElementById('emailAddress');
+const serviceSelect = document.getElementById('serviceRequired');
+const userMessageInput = document.getElementById('userMessage');
+const sendWhatsAppBtn = document.getElementById('sendWhatsApp');
+
+function buildWhatsAppMessage(serviceValue) {
+  const selectedService = serviceValue || 'General Inquiry';
+  const fullName = fullNameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const email = emailInput.value.trim();
+  const userMessage = userMessageInput.value.trim();
+
+  const lines = [
+    'Hello J P REDDY T & CO,',
+    `I need assistance with: ${selectedService}`,
+    '',
+    `Name: ${fullName || 'Not provided'}`,
+    `Phone: ${phone || 'Not provided'}`,
+    `Email: ${email || 'Not provided'}`,
+    `Message: ${userMessage || 'Need consultation on the selected service.'}`
+  ];
+
+  return lines.join('\n');
+}
+
+function openWhatsApp(serviceValue) {
+  const text = buildWhatsAppMessage(serviceValue || serviceSelect.value);
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+serviceSelect.addEventListener('change', () => {
+  if (!serviceSelect.value) {
+    return;
+  }
+
+  if (!userMessageInput.value.trim()) {
+    userMessageInput.value = `I need consultation for ${serviceSelect.value}. Please contact me.`;
+  }
+});
+
+sendWhatsAppBtn.addEventListener('click', () => {
+  openWhatsApp();
+});
+</script>
+</body>
+</html>
